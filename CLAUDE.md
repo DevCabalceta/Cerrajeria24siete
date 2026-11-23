@@ -1485,15 +1485,16 @@ Recomendar al dueño subir presupuesto solo con datos (CPL aceptable + limitado 
 
 | Campaña | ID | Presupuesto | Tope CPC | Destino |
 |---|---|---|---|---|
-| Cerrajeria24siete OneSourceADS | 20443264759 | $40/día | $1.50 | secciones del sitio |
-| Portones OneSourceADS | 20500083017 | $15/día | $1.20 | `/#portones` |
+| Cerrajería24siete | 20443264759 | $40/día | $1.50 | secciones del sitio |
+| Portones Eléctricos | 20500083017 | $25/día (desde 2026-11-22) | $1.50 (desde 2026-11-22) | `/#portones` |
 
-- Ubicación: Costa Rica (presencia, no interés) + San José, Heredia y Provincia de Alajuela con **+30 %** en ambas campañas.
-- Grupos Cerrajería: General y cerca de mí, 24 horas y urgencias (`#emergencias`), A domicilio, Zonas (`#cobertura`), Automotriz (`#automotriz`), Cerraduras y cajas fuertes (`#servicios`). Palabras en frase/exacta.
-- Grupos Portones: Reparación y mantenimiento, Motores, Controles, Confección (cada grupo con un 2.º anuncio que menciona "Confección de Portones").
-- Grupo viejo "Cerrajeria24siete OneSourceADS" (amplias, nivel de calidad bajo, anuncio con teléfono en el texto) → **detenido**.
+- Ubicación: Costa Rica (presencia, no interés) + las 7 provincias. Ajustes de puja (2026-11-22, a pedido del dueño): San José **+35 %**, Heredia **+35 %**, Alajuela **+27 %**; Cartago, Puntarenas, Guanacaste y Limón **−90 %** (máximo que permite Google) porque llegaban llamadas de Puntarenas que no sirven. Igual en ambas campañas.
+- Grupos Cerrajería: General y cerca de mí, 24 horas y urgencias (`#emergencias`), A domicilio, Zonas (`#cobertura`), Automotriz (`#automotriz`), Cerraduras y cajas fuertes (`#servicios`). Palabras en frase/exacta. Desde 2026-11-22 todos los grupos tienen además `[cerrajeria]` y `[cerrajero]` (pedido del dueño).
+- Grupos Portones: Reparación y mantenimiento, Motores, Controles, Confección (cada grupo con un 2.º anuncio que menciona "Confección de Portones"). Desde 2026-11-22 todos tienen `[portones electricos]` y `[porton electrico]`.
+- Campañas renombradas el 2026-11-22 (antes "… OneSourceADS"). Grupos viejos de la agencia → **detenidos**: "Cerrajeria24siete OneSourceADS" (amplias, anuncio con teléfono en el texto) y, desde el 2026-11-22, "Portones OneSourceADS" ($52 por 2 conversiones del 17 al 22 nov).
 - Negativas: Cerrajería 38 (walmart, epa, cómo, curso, porton, motor…); Portones 28 (incluye "cerrajero", "cerrajeria").
-- Recursos: vínculos a sitio por campaña hacia cada sección, textos destacados, fragmentos "Servicios", recurso de llamada 8355 7575 (cuenta). Vínculos viejos "Testimonios" y "Guía de Cómo Llegar" **detenidos** (prometían cosas que el sitio no tiene).
+- Recursos: vínculos a sitio por campaña hacia cada sección, textos destacados, fragmentos "Servicios", recurso de llamada 8355 7575 (Cerrajería: nivel campaña; Portones: nivel cuenta; ambos "Apto"). Las llamadas desde la extensión no se miden como conversión (no hay números de desvío en CR). Vínculos viejos "Testimonios" y "Guía de Cómo Llegar" **detenidos** (prometían cosas que el sitio no tiene).
+- 2026-11-22: se quitaron las 3 campañas detenidas de la agencia y los anuncios de llamada/display viejos; todos los anuncios activos son responsivos y se reescribieron títulos con palabras clave hasta "Excelente" en el editor.
 - Política "Local services": muchas palabras con "cerrajero" requieren **solicitar excepción** desde la interfaz (la carga masiva no puede). En Costa Rica están permitidas.
 - Números de desvío de Google **no existen en Costa Rica**: no se puede medir duración de llamadas; solo clics en `tel:`/WhatsApp.
 - Servicios confirmados por el dueño además del sitio: electroimanes, nivelación de puertas de vidrio, cambio de guardas, confección de portones.
