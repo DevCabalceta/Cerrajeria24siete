@@ -1459,27 +1459,33 @@ No continúes a la siguiente sección sin mi aprobación explícita.
 
 ---
 
-# 33. MARKETING DIGITAL — ESTADO ACTUAL (actualizado 2026-11-22)
+# 33. MARKETING DIGITAL — ESTADO ACTUAL (actualizado 2026-11-28)
 
 Contexto de Google Ads, Google Tag Manager, SEO y Perfil de Negocio. Todo se trabaja **solo para Cerrajería24siete** (Cerrajería Arrieta 24 Horas es otro proyecto aparte: no mezclar datos).
 
-## Revisión pendiente — 24 de noviembre de 2026 (ojo: el 2026-11-23 se reestructuró la cuenta; comparar desde esa fecha)
+## Revisión pendiente — 5 de diciembre de 2026 (comparar desde el 2026-11-28, día de los cambios)
 
-Analizar en Google Ads (cuenta 539-926-8449), período desde el 17 nov:
+**Qué cambió el 2026-11-28** (detalle en "Retomar aquí" → Paso 6 y en "Pendientes / ideas"):
+- Cerrajería24siete: presupuesto **$40 → $50/día** (cuenta: $75/día). Estrategia **Maximizar clics → "Porcentaje de impresiones objetivo"**, parte superior absoluta (1.er lugar), **60 %**, tope CPC **$2.50**. Portones sin cambios (sirve de comparación).
+- Palabra **"cerraduras" detenida** + 11 negativas de compra (precio, precios, comprar, venta, tienda, barato/a/os/as, marin, "de cuarto").
+- Recomendaciones descartadas (Performance Max, socios de búsqueda, listas de clientes, Display): optimización de la cuenta 72 % → 97 %.
+- **Páginas dedicadas publicadas**: `/cerrajeria-automotriz/` y `/cerrajeria-cerca-de-mi/`. URL final a nivel de palabra clave: 6 de Automotriz → automotriz; 3 de "General y cerca de mí" + 1 de "A domicilio" → cerca de mí (quedaron "En revisión").
 
-1. Conversiones "Clic en llamar (sitio)" y "Clic en WhatsApp (sitio)" por campaña, grupo y provincia.
-2. Costo por contacto (CPL) = costo ÷ conversiones.
-3. ¿Alguna campaña "Limitada por presupuesto"? Revisar "% de impresiones perdidas (presupuesto)".
-4. Términos de búsqueda nuevos → agregar negativas.
-5. Estado de las 30 palabras clave con excepción "Local services" y de los anuncios nuevos.
-6. Si hay ~15–30 conversiones/mes: pasar a "Maximizar conversiones" con objetivo **solo Contacto** (hoy la cuenta también incluye "Descargas" como objetivo predeterminado; quitarlo a nivel de campaña).
-7. Ubicaciones cambiadas el 2026-11-23 a solo GAM (ver Google Ads). Revisar en "Cuándo y dónde se mostraron los anuncios → Ubicaciones coincidentes → Cantones" que ya no aparezcan Grecia/San Ramón/Sarchí/San Carlos/Pérez Zeledón, y comparar CPL San José (+35 %) vs Heredia/Alajuela vs Cartago (−20 %). Si siguen llamando de fuera de la GAM, probablemente vienen del Perfil de Negocio (zona de servicio: 7 provincias) o del botón de llamada del anuncio.
-8. Palabras `[cerrajeria]`/`[cerrajero]` repetidas en los 6 grupos de Cerrajería y `[portones electricos]`/`[porton electrico]` en los 4 de Portones: ver en términos de búsqueda qué grupo/anuncio gana esas búsquedas y si la página de destino es la adecuada; revisar que hayan salido de "En revisión".
-9. Calidad de anuncios: todos se reescribieron el 2026-11-22 y quedaron "Excelente" en el editor; confirmar que la tabla ya no diga "Pendiente/Buena/Deficiente".
-10. Portones con $25/día y tope CPC $1.50: ¿sigue "Limitada por la estrategia de ofertas"? ¿gasta el presupuesto? CPL de Portones vs. Cerrajería.
-11. GA4 (publicado el 2026-11-23, datos desde ese día): sesiones, tiempo en página y canales; métricas de GA4 en columnas de Ads.
+**Línea base (23–27 nov, antes de los cambios):** Cerrajería 57 conv., $217, CPL **$3.81**, CPC $1.03, ~42 clics/día, % impr. 29 %, perdidas por ranking 41 % / presupuesto 30 %, **parte superior absoluta <10 %**. Portones 25 conv., $127, CPL $5.10, % impr. 31 %, "Limitada por la estrategia de ofertas". Nivel de calidad: cerrajería automotriz 7/10, cerrajería cerca de mí 5/10, cerrajero 24/7 8/10; experiencia en página de destino "Inferior al promedio" en las dos primeras.
 
-Recomendar al dueño subir presupuesto solo con datos (CPL aceptable + limitado por presupuesto). Cualquier aumento de gasto necesita su aprobación explícita.
+**Revisar en Google Ads (cuenta 539-926-8449), período 28 nov – 4 dic, comparado con la línea base:**
+
+1. **Primeros lugares:** "% impr. parte sup. absoluta" de Cerrajería24siete (objetivo 60 %; antes <10 %) y "% impr. de búsqueda". ¿La estrategia alcanza el objetivo o queda corta por el tope de $2.50?
+2. **Costo:** CPC promedio (esperado $1.80–2.50), clics/día (esperado ~20–25), gasto diario vs. $50.
+3. **Contactos:** conversiones "Clic en llamar (sitio)" + "Clic en WhatsApp (sitio)" y **CPL** vs. $3.81. Si el CPL se dispara: bajar el objetivo a 50 % o el tope; si va bien y sigue "perdidas por presupuesto" alto, proponer más presupuesto (solo con aprobación explícita del dueño).
+4. **Páginas nuevas:** que las 10 palabras con URL nueva estén "Apto"; conversiones y tasa de conversión de los grupos Automotriz, "General y cerca de mí" y "A domicilio" antes/después; columna "Exp. en página de destino" (¿sigue "Inferior al promedio"?). En GA4: visitas a `/cerrajeria-automotriz/` y `/cerrajeria-cerca-de-mi/` y clics en "Enviar mi ubicación por WhatsApp" (cuentan como "Clic en WhatsApp (sitio)").
+5. **Términos de búsqueda** (concordancia amplia): nuevos irrelevantes → negativas. Ver si "llavines" sigue trayendo búsquedas de compra (0 contactos) → detenerla también.
+6. **Portones** (control, sin cambios): ¿sigue "Limitada por la estrategia de ofertas"? CPL vs. Cerrajería. Si a Cerrajería le funcionó, proponer la misma estrategia en Portones.
+7. **Ubicaciones** ("Cuándo y dónde se mostraron los anuncios → Ubicaciones coincidentes → Cantones"): que ya no aparezcan Grecia/San Ramón/Sarchí/San Carlos/Pérez Zeledón; CPL San José (+35 %) vs. Heredia/Alajuela vs. Cartago (−20 %).
+8. **Saldo de la cuenta:** con $75/día, avisar al dueño si no alcanza para varios días (pagos manuales).
+9. Pendientes que quedaron de antes: chats de WhatsApp desde el anuncio (recurso "Mensaje", 90 clics al 28 nov) **no** cuentan como conversión — comentarlo al leer el CPL; métricas de GA4 en columnas de Ads.
+
+Siguiente después de esta revisión: **Paso 7 — verificación final** y resumen. Cualquier aumento de gasto necesita aprobación explícita del dueño.
 
 ## Google Ads
 
@@ -1535,7 +1541,7 @@ Recomendar al dueño subir presupuesto solo con datos (CPL aceptable + limitado 
 
 ## Pendientes / ideas
 
-### Retomar aquí (estado al 2026-11-26)
+### Retomar aquí (estado al 2026-11-28; próxima revisión: 5 de diciembre)
 
 **Reestructuración de Google Ads por pasos** (el dueño aprueba cada paso con "aprobado"; no avanzar sin eso). Pedido original: quitar OneSourceADS, palabras clave por servicio, enfoque total en la GAM, anuncios nuevos, salir en los primeros lugares, botones de llamar y WhatsApp.
 
