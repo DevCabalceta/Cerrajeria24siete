@@ -1,0 +1,122 @@
+---
+import CoverageMap, { type CoverageProvince } from '../components/interactive/CoverageMap';
+import LocationShare from '../components/interactive/LocationShare';
+import FloatingActions from '../components/layout/FloatingActions.astro';
+import Footer from '../components/layout/Footer.astro';
+import Header from '../components/layout/Header.astro';
+import { business } from '../data/business';
+import { provinceShapes } from '../data/costa-rica-map';
+import { provinceOrder, provinceTiers, tierLabels } from '../data/coverage';
+import { pickFaqs } from '../data/faq';
+import { landingPages } from '../data/navigation';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Faq from '../sections/Faq.astro';
+import FinalCta from '../sections/FinalCta.astro';
+import LandingHero from '../sections/landing/LandingHero.astro';
+import ServiceIndex from '../sections/landing/ServiceIndex.astro';
+import Steps from '../sections/landing/Steps.astro';
+import { telHref, whatsappHref } from '../utils/contact';
+
+/*
+ * Landing page for the "General y cerca de mí" and "A domicilio" Google Ads groups
+ * and organic searches like "cerrajería cerca de mí", "cerrajero a domicilio".
+ * Coverage restates data/coverage.ts; no response times or distances are promised.
+ */
+const areas = `${business.coverage.areas.slice(0, -1).join(', ')} y ${business.coverage.areas.at(-1)}`;
+const page = landingPages.cercaDeMi;
+const whatsappMessage = 'Hola, necesito un cerrajero. Mi ubicación es: ';
+
+const title = `Cerrajería cerca de mí a domicilio 24 horas | ${business.name}`;
+const description = `¿Busca un cerrajero cerca? Vamos a domicilio 24/7 en ${areas} y toda la GAM: casas, carros, cajas fuertes y portones. Llame al ${business.phone.short}.`;
+
+const facts = [
+  { label: 'Horario', value: '24 h · 365 días' },
+  { label: 'Servicio', value: 'A domicilio' },
+  { label: 'Cobertura', value: 'GAM y todo el país', short: 'Todo el país' },
+  { label: 'Experiencia', value: business.experienceShort, short: null },
+];
+
+const provinces: CoverageProvince[] = provinceOrder.map((id) => {
+  const shape = provinceShapes.find((p) => p.id === id);
+  if (!shape) throw new Error(`Missing map shape for province "${id}"`);
+  return { ...shape, tier: provinceTiers[id], href: whatsappHref(`Hola, necesito un cerrajero en ${shape.name}. Mi ubicación es: `) };
+});
+
+const steps = [
+  { title: 'Llame o escriba', detail: `Contestamos ${business.availability.long}, también de noche y feriados.` },
+  { title: 'Envíenos su ubicación', detail: 'Con el botón de esta página o desde el chat de WhatsApp.' },
+  { title: 'Llegamos a su puerta', detail: 'Lo atendemos a domicilio y le entregamos un informe del servicio realizado.' },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  breadcrumbs={[
+    { name: 'Inicio', path: '/' },
+    { name: page.label, path: page.href },
+  ]}
+>
+  <Header whatsappMessage={whatsappMessage} />
+
+  <main id="main" data-menu-inert>
+    <LandingHero
+      crumb={page.label}
+      eyebrow="Cerrajería cerca de mí"
+      headline={[{ text: 'Su cerrajero,' }, { text: 'cerca de usted' }, { text: 'y a domicilio.', muted: true }]}
+      lead={`Cerrajería a domicilio las 24 horas en ${areas}, la ${business.coverage.summary}. Comparta su ubicación y vamos hasta su casa, su carro o su local.`}
+      whatsappMessage={whatsappMessage}
+      facts={facts}
+    >
+      <div slot="aside" class="lg:pl-6">
+        <LocationShare client:visible whatsappNumber={business.whatsapp.number} phone={{ href: telHref, display: business.phone.display }} />
+      </div>
+    </LandingHero>
+
+    <section aria-labelledby="zonas-title" class="relative bg-ink py-24 text-paper sm:py-28 lg:py-36">
+      <div class="container-x">
+        <header class="grid gap-y-6 lg:grid-cols-12 lg:items-end lg:gap-x-10">
+          <div class="lg:col-span-7">
+            <p class="flex items-center gap-3 font-mono text-label text-paper/60 uppercase">
+              <span class="text-paper">(01)</span>
+              Zonas
+            </p>
+            <h2
+              id="zonas-title"
+              class="mt-5 text-[clamp(2.25rem,4.5vw+0.75rem,4.5rem)] leading-[0.98] font-medium tracking-[-0.045em] text-balance"
+            >
+              Estamos cerca en {areas}.
+            </h2>
+          </div>
+          <p class="max-w-[30rem] text-pretty text-paper/70 lg:col-span-5 lg:justify-self-end lg:pb-2 lg:text-[1.0625rem]">
+            {business.coverage.summary}, en perímetro urbano y rural. Elija su provincia y escríbanos desde ahí.
+          </p>
+        </header>
+
+        <div class="mt-14 lg:mt-20">
+          <CoverageMap client:visible provinces={provinces} tiers={tierLabels} phone={{ href: telHref, display: business.phone.display }} />
+        </div>
+      </div>
+    </section>
+
+    <ServiceIndex index="(02)" />
+
+    <Steps
+      index="(03)"
+      title="Tres pasos hasta su puerta."
+      lead={`Cerrajero a domicilio en ${areas} y toda la Gran Área Metropolitana. Cotice sin ningún compromiso.`}
+      steps={steps}
+    />
+
+    <Faq
+      index="(04)"
+      title="Antes de llamarnos."
+      items={pickFaqs(['domicilio', 'ubicacion', 'horario', 'contacto', 'apertura', 'precio', 'garantia'])}
+    />
+
+    <FinalCta index="(05)" whatsappMessage={whatsappMessage} />
+  </main>
+
+  <Footer />
+  <FloatingActions />
+</BaseLayout>

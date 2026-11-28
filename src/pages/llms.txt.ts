@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { business } from '../data/business';
 import { faqs } from '../data/faq';
+import { landingPages } from '../data/navigation';
 import { serviceCategories, services } from '../data/services';
 import { whatsappHref } from '../utils/contact';
 
@@ -61,6 +62,8 @@ ${faqs.map((faq) => `### ${faq.question}\n\n${faq.answer}`).join('\n\n')}
 - [Inicio](${home}): presentación, servicios, emergencias, cobertura, galería de trabajos y contacto.
 - [Servicios](${section('servicios')})
 - [Emergencias 24/7](${section('emergencias')})
+- [${landingPages.automotriz.label}](${new URL(landingPages.automotriz.href, site).href}): apertura de carros, llaves con chip, mandos, carcasas e ignición, a domicilio.
+- [${landingPages.cercaDeMi.label}](${new URL(landingPages.cercaDeMi.href, site).href}): cerrajero a domicilio, zonas de cobertura y envío de ubicación por WhatsApp.
 - [Preguntas frecuentes](${section('preguntas')})
 - [Contacto](${section('contacto')})
 `;

@@ -9,6 +9,8 @@ type Mode = AutoMode & { href: string };
 interface AutoFobProps {
   modes: ReadonlyArray<Mode>;
   phone: { href: string; display: string };
+  /** Figure number in the caption: the section number on the page that hosts it. */
+  figure?: string;
 }
 
 const easePremium = [0.22, 1, 0.36, 1] as const;
@@ -355,7 +357,7 @@ const fobIcons: Record<AutoModeId, ReactNode> = {
  * plays a small simulation on the stage: unlocking a (generic, brandless) car,
  * pairing a transponder, an exploded fob, and an ignition turning on.
  */
-function AutoFob({ modes, phone }: AutoFobProps) {
+function AutoFob({ modes, phone, figure = '04' }: AutoFobProps) {
   const [active, setActive] = useState<AutoModeId>(modes[0].id);
   const [presses, setPresses] = useState(0);
   const mode = modes.find((option) => option.id === active) ?? modes[0];
@@ -420,7 +422,7 @@ function AutoFob({ modes, phone }: AutoFobProps) {
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle,rgb(10_15_26/0.12)_1px,transparent_1.3px)] bg-[size:22px_22px] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,black,transparent)]" aria-hidden="true" />
           <figcaption className="flex items-center justify-between font-mono text-label text-muted uppercase">
             <span>
-              Fig. 04 — Modo {String(index + 1).padStart(2, '0')}/{String(modes.length).padStart(2, '0')}
+              Fig. {figure} — Modo {String(index + 1).padStart(2, '0')}/{String(modes.length).padStart(2, '0')}
             </span>
           </figcaption>
           <div className="relative mt-4 aspect-[8/5]">

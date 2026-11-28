@@ -1,8 +1,18 @@
 ---
 import Button from '../components/ui/Button';
 import { business } from '../data/business';
-import { faqs } from '../data/faq';
+import { faqs as homeFaqs, type Faq } from '../data/faq';
 import { telHref, whatsappHref } from '../utils/contact';
+
+interface Props {
+  /** Questions to show (default: the home-page set). */
+  items?: ReadonlyArray<Faq>;
+  /** Section number in the eyebrow, e.g. "(10)". */
+  index?: string;
+  title?: string;
+}
+
+const { items: faqs = homeFaqs, index = '(10)', title = 'Lo que más nos preguntan.' } = Astro.props;
 
 // FAQPage structured data, built from exactly the visible questions.
 const jsonLd = {
@@ -22,14 +32,14 @@ const jsonLd = {
     <div class="lg:col-span-5">
       <div class="lg:sticky lg:top-28">
         <p class="flex items-center gap-3 font-mono text-label text-muted uppercase">
-          <span class="text-ink">(10)</span>
+          <span class="text-ink">{index}</span>
           Preguntas frecuentes
         </p>
         <h2
           id="preguntas-title"
           class="mt-5 text-[clamp(2.25rem,4vw+0.75rem,4rem)] leading-[0.98] font-medium tracking-[-0.045em] text-balance"
         >
-          Lo que más nos preguntan.
+          {title}
         </h2>
         <p class="mt-6 max-w-[26rem] text-pretty text-muted lg:text-[1.0625rem]">
           En una emergencia no espere a leerlo todo: llámenos, contestamos {business.availability.long}.

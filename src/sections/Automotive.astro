@@ -2,6 +2,8 @@
 import AutoFob from '../components/interactive/AutoFob';
 import { autoModes } from '../data/automotive';
 import { business } from '../data/business';
+import { landingPages } from '../data/navigation';
+import { ArrowUpRightIcon } from '../components/ui/icons';
 import { telHref, whatsappHref } from '../utils/contact';
 
 const modes = autoModes.map((mode) => ({ ...mode, href: whatsappHref(`Hola, necesito: ${mode.service}.`) }));
@@ -25,6 +27,10 @@ const modes = autoModes.map((mode) => ({ ...mode, href: whatsappHref(`Hola, nece
       <p class="max-w-[30rem] text-pretty text-muted lg:col-span-5 lg:justify-self-end lg:pb-2 lg:text-[1.0625rem]">
         Apertura de carros y cerrajería vehicular a domicilio, {business.availability.long}. Presione un botón del control para ver cada
         servicio.
+        <a href={landingPages.automotriz.href} class="group/more mt-4 flex items-center gap-2 font-medium text-ink">
+          <span class="link-underline pb-0.5">Ver cerrajería automotriz</span>
+          <ArrowUpRightIcon className="size-3.5 transition-transform duration-500 ease-spring group-hover/more:rotate-45" />
+        </a>
       </p>
     </header>
 

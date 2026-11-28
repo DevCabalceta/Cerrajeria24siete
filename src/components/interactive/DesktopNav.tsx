@@ -21,7 +21,9 @@ function DesktopNav({ items }: DesktopNavProps) {
   const [active, setActive] = useState<string | null>(null);
 
   useEffect(() => {
+    // Off the home page the links point to `/#id`: nothing to spy on there.
     const sections = items
+      .filter((item) => item.href.startsWith('#'))
       .map((item) => document.querySelector<HTMLElement>(item.href))
       .filter((el): el is HTMLElement => el !== null);
     if (sections.length === 0) return;

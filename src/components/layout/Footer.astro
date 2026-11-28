@@ -3,11 +3,16 @@ import LiveStatus from '../ui/LiveStatus';
 import Logo from '../ui/Logo';
 import { ArrowUpRightIcon, FacebookIcon, InstagramIcon, MailIcon, PhoneIcon, WhatsAppIcon } from '../ui/icons';
 import { business } from '../../data/business';
-import { mobileNav } from '../../data/navigation';
+import { isHomePath, landingPages, mobileNav, navFor } from '../../data/navigation';
 import { serviceCategories } from '../../data/services';
 import { mailHref, telHref, whatsappHref } from '../../utils/contact';
 
 const year = new Date().getFullYear();
+const onHome = isHomePath(Astro.url.pathname);
+const homeHref = onHome ? '#inicio' : '/';
+const navItems = navFor(mobileNav, onHome);
+// Specialities: the automotive one has its own page; the rest live in the services dial.
+const specialityHref = (id: string) => (id === 'automotriz' ? landingPages.automotriz.href : onHome ? '#servicios' : '/#servicios');
 const socialIcons = { Facebook: FacebookIcon, Instagram: InstagramIcon };
 const brand = [...'Cerrajería'].map((char) => ({ char, muted: false })).concat([...'24siete'].map((char) => ({ char, muted: true })));
 ---
@@ -17,7 +22,7 @@ const brand = [...'Cerrajería'].map((char) => ({ char, muted: false })).concat(
     <div class="grid gap-x-10 gap-y-12 border-t border-paper/15 pt-16 sm:grid-cols-2 sm:pt-20 lg:grid-cols-12">
       <!-- Brand -->
       <div class="sm:col-span-2 lg:col-span-4">
-        <a href="#inicio" class="group -m-2 inline-block rounded-xl p-2" aria-label={`${business.name}, ir al inicio`}>
+        <a href={homeHref} class="group -m-2 inline-block rounded-xl p-2" aria-label={`${business.name}, ir al inicio`}>
           <Logo tone="paper" />
         </a>
         <p class="mt-6 max-w-[22rem] text-pretty text-paper/70">
@@ -33,7 +38,7 @@ const brand = [...'Cerrajería'].map((char) => ({ char, muted: false })).concat(
         <p class="font-mono text-label text-paper/60 uppercase">Navegación</p>
         <ul class="mt-5 space-y-3">
           {
-            mobileNav.map((item) => (
+            navItems.map((item) => (
               <li>
                 <a href={item.href} class="link-underline pb-0.5 text-[0.9375rem] text-paper/85 transition-colors hover:text-paper">
                   {item.label}
@@ -51,12 +56,17 @@ const brand = [...'Cerrajería'].map((char) => ({ char, muted: false })).concat(
           {
             serviceCategories.map((category) => (
               <li>
-                <a href="#servicios" class="link-underline pb-0.5 text-[0.9375rem] text-paper/85 transition-colors hover:text-paper">
+                <a href={specialityHref(category.id)} class="link-underline pb-0.5 text-[0.9375rem] text-paper/85 transition-colors hover:text-paper">
                   {category.label}
                 </a>
               </li>
             ))
           }
+          <li>
+            <a href={landingPages.cercaDeMi.href} class="link-underline pb-0.5 text-[0.9375rem] text-paper/85 transition-colors hover:text-paper">
+              A domicilio, cerca de usted
+            </a>
+          </li>
         </ul>
       </div>
 

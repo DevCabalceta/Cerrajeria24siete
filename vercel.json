@@ -12,8 +12,13 @@
       "statusCode": 301
     },
     {
+      "source": "/:slug(cerrajero-a-domicilio|cerrajero-profesional-a-domicilio){/}?",
+      "destination": "/cerrajeria-cerca-de-mi/",
+      "statusCode": 301
+    },
+    {
       "source": "/:slug(apertura-de-vehiculos){/}?",
-      "destination": "/#automotriz",
+      "destination": "/cerrajeria-automotriz/",
       "statusCode": 301
     },
     {
@@ -27,7 +32,7 @@
       "statusCode": 301
     },
     {
-      "source": "/:slug(cerrajero-a-domicilio|cerrajero-profesional-a-domicilio|servicio-profesional-de-cerrajeria|apertura-de-cajas-fuertes|cerrajero-especializado-en-cajas-fuertes|cerrajero-para-cajas-fuertes|instalacion-de-cajas-fuertes-en-costa-rica|cambio-de-combinaciones|duplicado-de-llaves|extraccion-de-llaves-atoradas|extraccion-de-llaves-quebradas){/}?",
+      "source": "/:slug(servicio-profesional-de-cerrajeria|apertura-de-cajas-fuertes|cerrajero-especializado-en-cajas-fuertes|cerrajero-para-cajas-fuertes|instalacion-de-cajas-fuertes-en-costa-rica|cambio-de-combinaciones|duplicado-de-llaves|extraccion-de-llaves-atoradas|extraccion-de-llaves-quebradas){/}?",
       "destination": "/#servicios",
       "statusCode": 301
     },

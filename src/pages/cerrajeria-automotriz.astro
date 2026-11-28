@@ -1,0 +1,121 @@
+---
+import AutoFob from '../components/interactive/AutoFob';
+import FloatingActions from '../components/layout/FloatingActions.astro';
+import Footer from '../components/layout/Footer.astro';
+import Header from '../components/layout/Header.astro';
+import { autoModes } from '../data/automotive';
+import { business } from '../data/business';
+import { pickFaqs } from '../data/faq';
+import { landingPages } from '../data/navigation';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Faq from '../sections/Faq.astro';
+import FinalCta from '../sections/FinalCta.astro';
+import LandingHero from '../sections/landing/LandingHero.astro';
+import QuickPick from '../sections/landing/QuickPick.astro';
+import Steps from '../sections/landing/Steps.astro';
+import { telHref, whatsappHref } from '../utils/contact';
+
+/*
+ * Landing page for the "Automotriz" Google Ads group and organic searches like
+ * "cerrajería automotriz", "cerrajero de autos", "apertura de vehículos".
+ * Every statement comes from data/automotive.ts, data/business.ts or data/faq.ts.
+ */
+const areas = `${business.coverage.areas.slice(0, -1).join(', ')} y ${business.coverage.areas.at(-1)}`;
+const page = landingPages.automotriz;
+const whatsappMessage = 'Hola, necesito un cerrajero automotriz.';
+
+const title = `Cerrajería automotriz a domicilio 24 horas | ${business.name}`;
+const description = `Cerrajero automotriz a domicilio 24/7 en ${areas}: apertura de carros, llaves con chip y mandos, carcasas e ignición. Llame al ${business.phone.short}.`;
+
+// Situations, each one a verified automotive service.
+const situations = [
+  { label: 'Dejé las llaves dentro del carro', detail: 'Apertura de vehículos', message: 'dejé las llaves dentro del carro' },
+  { label: 'Perdí la llave del carro', detail: 'Apertura y llaves con chip', message: 'perdí la llave de mi carro' },
+  { label: 'Necesito una copia de la llave con chip', detail: 'Copia y programación, cualquier marca', message: 'necesito una copia de la llave con chip de mi carro' },
+  { label: 'El control o la carcasa está dañada', detail: 'Reparación de mandos, carcasas y forros', message: 'el control o la carcasa de mi llave está dañada' },
+  { label: 'El llavín de ignición no gira', detail: 'Reparación de ignición, también motos', message: 'el llavín de ignición de mi vehículo no funciona' },
+];
+
+const facts = [
+  { label: 'Horario', value: '24 h · 365 días' },
+  { label: 'Servicio', value: 'A domicilio' },
+  { label: 'Vehículos', value: 'Todo tipo de autos', short: 'Todo auto' },
+  { label: 'Experiencia', value: business.experienceShort, short: null },
+];
+
+const modes = autoModes.map((mode) => ({ ...mode, href: whatsappHref(`Hola, necesito: ${mode.service}.`) }));
+
+const steps = [
+  { title: 'Llame o escriba', detail: `Cuéntenos qué le pasó al carro. Contestamos ${business.availability.long}.` },
+  { title: 'Indique dónde está el carro', detail: `En la calle, la casa o el parqueo: ${areas} y todo el país.` },
+  { title: 'Vamos hasta su carro', detail: 'Lo atendemos a domicilio y le entregamos un informe del servicio realizado.' },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  breadcrumbs={[
+    { name: 'Inicio', path: '/' },
+    { name: page.label, path: page.href },
+  ]}
+>
+  <Header whatsappMessage={whatsappMessage} />
+
+  <main id="main" data-menu-inert>
+    <LandingHero
+      crumb={page.label}
+      eyebrow="Cerrajería automotriz"
+      headline={[{ text: 'Cerrajería automotriz' }, { text: 'a domicilio,', muted: true }, { text: '24 horas.', muted: true }]}
+      lead={`Apertura de carros, copias y programación de llaves con chip, mandos, carcasas y llavines de ignición. Vamos hasta donde está su vehículo en ${areas}, a cualquier hora.`}
+      whatsappMessage={whatsappMessage}
+      facts={facts}
+    >
+      <QuickPick slot="aside" title="¿Qué le pasó a su carro?" items={situations} />
+    </LandingHero>
+
+    <section aria-labelledby="servicios-auto-title" class="relative border-t border-line py-24 sm:py-28 lg:py-36">
+      <div class="container-x">
+        <header class="grid gap-y-6 lg:grid-cols-12 lg:items-end lg:gap-x-10">
+          <div class="lg:col-span-7">
+            <p class="flex items-center gap-3 font-mono text-label text-muted uppercase">
+              <span class="text-ink">(01)</span>
+              Servicios
+            </p>
+            <h2
+              id="servicios-auto-title"
+              class="mt-5 text-[clamp(2.25rem,4.5vw+0.75rem,4.5rem)] leading-[0.98] font-medium tracking-[-0.045em] text-balance"
+            >
+              Abrimos su carro. Programamos su llave.
+            </h2>
+          </div>
+          <p class="max-w-[30rem] text-pretty text-muted lg:col-span-5 lg:justify-self-end lg:pb-2 lg:text-[1.0625rem]">
+            Cuatro servicios de cerrajería vehicular, para cualquier marca y modelo. Presione un botón del control para ver cada uno.
+          </p>
+        </header>
+
+        <div class="mt-14 lg:mt-20">
+          <AutoFob client:visible modes={modes} phone={{ href: telHref, display: business.phone.display }} figure="01" />
+        </div>
+      </div>
+    </section>
+
+    <Steps
+      index="(02)"
+      title="De la llamada a su carro abierto."
+      lead={`Cerrajero de autos a domicilio en ${areas}. Cotice sin ningún compromiso por teléfono o WhatsApp.`}
+      steps={steps}
+    />
+
+    <Faq
+      index="(03)"
+      title="Preguntas sobre su carro."
+      items={pickFaqs(['carros', 'chip', 'carcasa', 'ignicion', 'horario', 'domicilio', 'precio', 'garantia'])}
+    />
+
+    <FinalCta index="(04)" whatsappMessage={whatsappMessage} />
+  </main>
+
+  <Footer />
+  <FloatingActions />
+</BaseLayout>

@@ -11,6 +11,8 @@ import { withLazyMotion } from '../../utils/motion';
 interface MobileMenuProps {
   items: ReadonlyArray<NavItem>;
   contact: ContactLinks;
+  /** Logo link: `#inicio` on the home page, `/` on the landing pages. */
+  homeHref?: string;
 }
 
 interface Origin {
@@ -33,7 +35,7 @@ const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1
  * Accessibility: aria-expanded/controls, focus moved in and trapped, Escape,
  * background made inert, body scroll locked, focus restored on close.
  */
-function MobileMenu({ items, contact }: MobileMenuProps) {
+function MobileMenu({ items, contact, homeHref = '#inicio' }: MobileMenuProps) {
   const [open, setOpen] = useState(false);
   const [origin, setOrigin] = useState<Origin>({ x: 0, y: 0, r: 0 });
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -236,8 +238,8 @@ function MobileMenu({ items, contact }: MobileMenuProps) {
           >
             <div className="container-x flex h-16 shrink-0 items-center">
               <a
-                href="#inicio"
-                onClick={(event) => onNavigate(event, '#inicio')}
+                href={homeHref}
+                onClick={(event) => onNavigate(event, homeHref)}
                 className="group -m-2 rounded-xl p-2"
                 aria-label="Cerrajería24siete, ir al inicio"
               >

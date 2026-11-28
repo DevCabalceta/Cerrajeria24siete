@@ -6,8 +6,20 @@ import LiveStatus from '../ui/LiveStatus';
 import Logo from '../ui/Logo';
 import { PhoneIcon } from '../ui/icons';
 import { business } from '../../data/business';
-import { mobileNav, primaryNav } from '../../data/navigation';
+import { isHomePath, mobileNav, navFor, primaryNav } from '../../data/navigation';
 import { contactLinks, telHref, whatsappHref } from '../../utils/contact';
+
+interface Props {
+  /** Pre-written WhatsApp message for the header button (landing pages pass their own). */
+  whatsappMessage?: string;
+}
+
+const { whatsappMessage } = Astro.props;
+const onHome = isHomePath(Astro.url.pathname);
+const homeHref = onHome ? '#inicio' : '/';
+const desktopItems = navFor(primaryNav, onHome);
+const mobileItems = navFor(mobileNav, onHome);
+const contact = whatsappMessage ? { ...contactLinks, whatsapp: whatsappHref(whatsappMessage) } : contactLinks;
 ---
 
 <!-- Scroll state is derived from this sentinel leaving the viewport: no scroll listeners. -->
@@ -30,7 +42,7 @@ import { contactLinks, telHref, whatsappHref } from '../../utils/contact';
     class="container-x flex h-16 items-center justify-between gap-4 transition-[height] duration-500 ease-premium lg:grid lg:h-20 lg:grid-cols-[1fr_auto_1fr] lg:group-data-[scrolled=true]/header:h-16"
   >
     <div data-menu-inert class="flex items-center gap-5 justify-self-start">
-      <a href="#inicio" class="group -m-2 rounded-xl p-2" aria-label={`${business.name}, ir al inicio`}>
+      <a href={homeHref} class="group -m-2 rounded-xl p-2" aria-label={`${business.name}, ir al inicio`}>
         <Logo />
       </a>
       <span aria-hidden="true" class="hidden h-4 w-px bg-ink/12 xl:block"></span>
@@ -39,7 +51,7 @@ import { contactLinks, telHref, whatsappHref } from '../../utils/contact';
 
     <nav aria-label="Principal" class="hidden lg:block">
       <!-- Hydrated only where it is shown (lg+); below that the plain links never render. -->
-      <DesktopNav client:media="(min-width: 64rem)" items={primaryNav} />
+      <DesktopNav client:media="(min-width: 64rem)" items={desktopItems} />
     </nav>
 
     <div class="flex items-center gap-2 justify-self-end sm:gap-3">
@@ -70,12 +82,12 @@ import { contactLinks, telHref, whatsappHref } from '../../utils/contact';
           <Button href={telHref} variant="quiet" size="md" icon="phone">Llamar</Button>
         </div>
         <div class="hidden sm:flex">
-          <Button href={whatsappHref()} external arrow size="md" icon="whatsapp">WhatsApp</Button>
+          <Button href={contact.whatsapp} external arrow size="md" icon="whatsapp">WhatsApp</Button>
         </div>
       </div>
 
       <div class="lg:hidden">
-        <MobileMenu client:idle={{ timeout: 1500 }} items={mobileNav} contact={contactLinks} />
+        <MobileMenu client:idle={{ timeout: 1500 }} items={mobileItems} contact={contact} homeHref={homeHref} />
       </div>
     </div>
   </div>

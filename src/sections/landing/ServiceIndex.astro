@@ -1,0 +1,77 @@
+---
+import { ArrowUpRightIcon } from '../../components/ui/icons';
+import { landingPages } from '../../data/navigation';
+import { serviceCategories, services } from '../../data/services';
+import { whatsappHref } from '../../utils/contact';
+
+interface Props {
+  index: string;
+}
+
+const { index } = Astro.props;
+
+// Specialities as an editorial index: number · name · what's included. A speciality
+// with its own page links there; the rest open WhatsApp with the speciality named.
+const rows = serviceCategories.map((category) => ({
+  ...category,
+  items: services.filter((service) => service.category === category.id).map((service) => service.title),
+  ...(category.id === 'automotriz'
+    ? { href: landingPages.automotriz.href, external: false, action: 'Ver servicio' }
+    : { href: whatsappHref(`Hola, necesito un servicio de ${category.label.toLowerCase()} a domicilio. Mi ubicación es: `), external: true, action: 'Escribir' }),
+}));
+---
+
+<section aria-labelledby="servicios-title" class="relative py-24 sm:py-28 lg:py-36">
+  <div class="container-x">
+    <header class="grid gap-y-6 lg:grid-cols-12 lg:items-end lg:gap-x-10">
+      <div class="lg:col-span-7">
+        <p class="flex items-center gap-3 font-mono text-label text-muted uppercase">
+          <span class="text-ink">{index}</span>
+          Servicios a domicilio
+        </p>
+        <h2 id="servicios-title" class="mt-5 text-[clamp(2.25rem,4.5vw+0.75rem,4.5rem)] leading-[0.98] font-medium tracking-[-0.045em] text-balance">
+          Todo lo que hacemos, hasta donde está.
+        </h2>
+      </div>
+      <p class="max-w-[30rem] text-pretty text-muted lg:col-span-5 lg:justify-self-end lg:pb-2 lg:text-[1.0625rem]">
+        Cerrajería en general, casas y locales, carros, cajas fuertes y portones eléctricos. Elija lo que necesita y escríbanos.
+      </p>
+    </header>
+
+    <ol class="mt-14 border-b border-line lg:mt-20">
+      {
+        rows.map((row, i) => (
+          <li class="border-t border-line">
+            <a
+              href={row.href}
+              {...(row.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+              class="group/row grid gap-x-8 gap-y-4 py-8 sm:grid-cols-[3rem_1fr_8.5rem] sm:items-start lg:grid-cols-[4rem_minmax(0,5fr)_minmax(0,6fr)_8.5rem] lg:py-10"
+            >
+              <span class="font-mono text-label text-muted tabular-nums transition-colors duration-300 group-hover/row:text-cobalt sm:pt-2">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <span class="transition-transform duration-500 ease-premium group-hover/row:translate-x-1.5">
+                <span class="block text-[clamp(1.5rem,2vw+0.75rem,2.25rem)] leading-tight font-medium tracking-[-0.035em]">{row.label}</span>
+                <span class="mt-1.5 block text-pretty text-muted">{row.scope}</span>
+              </span>
+              <ul class="flex flex-wrap gap-2 sm:col-start-2 lg:col-start-auto lg:pt-1.5">
+                {row.items.map((item) => (
+                  <li class="rounded-full bg-ink/[0.045] px-3 py-1.5 text-[0.8125rem] tracking-[-0.01em] text-ink-soft">{item}</li>
+                ))}
+              </ul>
+              <span class="inline-flex items-center gap-3 justify-self-start text-sm font-medium sm:col-start-3 sm:row-start-1 sm:justify-self-end lg:col-start-4">
+                <span class="link-underline pb-0.5">{row.action}</span>
+                <span
+                  aria-hidden="true"
+                  class="grid size-10 place-items-center rounded-full ring-1 ring-line transition-[background-color,color,box-shadow,rotate] duration-500 ease-spring group-hover/row:rotate-45 group-hover/row:bg-ink group-hover/row:text-paper group-hover/row:ring-ink"
+                >
+                  <ArrowUpRightIcon className="size-3.5" />
+                </span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
