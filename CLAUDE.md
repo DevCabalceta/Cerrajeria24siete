@@ -1459,14 +1459,14 @@ No continúes a la siguiente sección sin mi aprobación explícita.
 
 ---
 
-# 33. MARKETING DIGITAL — ESTADO ACTUAL (actualizado 2026-11-28)
+# 33. MARKETING DIGITAL — ESTADO ACTUAL (actualizado 2026-11-29)
 
 Contexto de Google Ads, Google Tag Manager, SEO y Perfil de Negocio. Todo se trabaja **solo para Cerrajería24siete** (Cerrajería Arrieta 24 Horas es otro proyecto aparte: no mezclar datos).
 
 ## Revisión pendiente — 5 de diciembre de 2026 (comparar desde el 2026-11-28, día de los cambios)
 
 **Qué cambió el 2026-11-28** (detalle en "Retomar aquí" → Paso 6 y en "Pendientes / ideas"):
-- Cerrajería24siete: presupuesto **$40 → $50/día** (cuenta: $75/día). Estrategia **Maximizar clics → "Porcentaje de impresiones objetivo"**, parte superior absoluta (1.er lugar), **60 %**, tope CPC **$2.50**. Portones sin cambios (sirve de comparación).
+- Cerrajería24siete (renombrada por el dueño "Cerrajería 24 Siete"): presupuesto **$40 → $50/día** (cuenta: $75/día). El 2026-11-28 se probó "Porcentaje de impresiones objetivo" (1.er lugar, 60 %); **el 2026-11-29 el dueño pidió volver a Maximizar clics** ("no me sale trabajo ni sale en las búsquedas") → quedó **Maximizar clics con tope CPC $2.50** (antes de todo era $1.50). Ojo: el 28 nov casi no hubo tráfico en **ambas** campañas (Cerrajería 24 impr./$2.83, Portones 134 impr./$2.57) y el saldo estaba agotándose (pago manual de $75 el 28 nov; $38.63 disponibles el 29 nov) → la caída fue sobre todo por **falta de fondos**, no solo por la estrategia. Portones sin cambios (sirve de comparación).
 - Palabra **"cerraduras" detenida** + 11 negativas de compra (precio, precios, comprar, venta, tienda, barato/a/os/as, marin, "de cuarto").
 - Recomendaciones descartadas (Performance Max, socios de búsqueda, listas de clientes, Display): optimización de la cuenta 72 % → 97 %.
 - **Páginas dedicadas publicadas**: `/cerrajeria-automotriz/` y `/cerrajeria-cerca-de-mi/`. URL final a nivel de palabra clave: 6 de Automotriz → automotriz; 3 de "General y cerca de mí" + 1 de "A domicilio" → cerca de mí (quedaron "En revisión").
@@ -1475,15 +1475,17 @@ Contexto de Google Ads, Google Tag Manager, SEO y Perfil de Negocio. Todo se tra
 
 **Revisar en Google Ads (cuenta 539-926-8449), período 28 nov – 4 dic, comparado con la línea base:**
 
-1. **Primeros lugares:** "% impr. parte sup. absoluta" de Cerrajería24siete (objetivo 60 %; antes <10 %) y "% impr. de búsqueda". ¿La estrategia alcanza el objetivo o queda corta por el tope de $2.50?
+1. **Primeros lugares:** "% impr. parte sup. absoluta" de Cerrajería 24 Siete con **Maximizar clics + tope $2.50** (antes <10 %; el 28 nov, con la estrategia de impresiones, 21 %) y "% impr. de búsqueda". Si sigue bajo, subir el tope (no cambia el presupuesto) o mejorar calidad/reseñas.
 2. **Costo:** CPC promedio (esperado $1.80–2.50), clics/día (esperado ~20–25), gasto diario vs. $50.
-3. **Contactos:** conversiones "Clic en llamar (sitio)" + "Clic en WhatsApp (sitio)" y **CPL** vs. $3.81. Si el CPL se dispara: bajar el objetivo a 50 % o el tope; si va bien y sigue "perdidas por presupuesto" alto, proponer más presupuesto (solo con aprobación explícita del dueño).
+3. **Contactos:** conversiones "Clic en llamar (sitio)" + "Clic en WhatsApp (sitio)" y **CPL** vs. $3.81. Si el CPL se dispara: bajar el tope de CPC; si va bien y sigue "perdidas por presupuesto" alto, proponer más presupuesto (solo con aprobación explícita del dueño).
 4. **Páginas nuevas:** que las 10 palabras con URL nueva estén "Apto"; conversiones y tasa de conversión de los grupos Automotriz, "General y cerca de mí" y "A domicilio" antes/después; columna "Exp. en página de destino" (¿sigue "Inferior al promedio"?). En GA4: visitas a `/cerrajeria-automotriz/` y `/cerrajeria-cerca-de-mi/` y clics en "Enviar mi ubicación por WhatsApp" (cuentan como "Clic en WhatsApp (sitio)").
 5. **Términos de búsqueda** (concordancia amplia): nuevos irrelevantes → negativas. Ver si "llavines" sigue trayendo búsquedas de compra (0 contactos) → detenerla también.
 6. **Portones** (control, sin cambios): ¿sigue "Limitada por la estrategia de ofertas"? CPL vs. Cerrajería. Si a Cerrajería le funcionó, proponer la misma estrategia en Portones.
 7. **Ubicaciones** ("Cuándo y dónde se mostraron los anuncios → Ubicaciones coincidentes → Cantones"): que ya no aparezcan Grecia/San Ramón/Sarchí/San Carlos/Pérez Zeledón; CPL San José (+35 %) vs. Heredia/Alajuela vs. Cartago (−20 %).
 8. **Saldo de la cuenta:** con $75/día, avisar al dueño si no alcanza para varios días (pagos manuales).
 9. Pendientes que quedaron de antes: chats de WhatsApp desde el anuncio (recurso "Mensaje", 90 clics al 28 nov) **no** cuentan como conversión — comentarlo al leer el CPL; métricas de GA4 en columnas de Ads.
+
+**Competencia (analizada el 2026-11-29; Estadísticas de subasta, 30 oct–28 nov):** Usted 43 % impr., 1.er lugar 28 %. cerrajeria24horascostarica.com (anunciante Roy Alberto Madrigal Quesada; titular "Cerrajería Cerca de Mí: Cerrajeros a Domicilio 24 Horas en San José") 36 % impr., sale arriba de usted 63 % de las veces, 1.er lugar 35 % → **el competidor principal**. cerrajeriarapi2express.com (Cerrajería Rapi2, 2 anuncios: "cerrajeria cerca de mi - cerrajeria 24 horas", "Instalación, reparación llavin - Programación llaves perdidas") 17 % impr., arriba de usted solo 13 %, 1.er lugar **4 %** (el 28 nov: 34 % / 42 % / 13 %). mpcerrajeria.com 16 % (arriba 78 %, 1.º 34 %), cerrajeriapresidente.com 14 %, cerrajeriaexpresscr.com 12 % (1.º 44 %), wixsite.com y google.com <10 % pero 1.er lugar 71 % y 41 %. **Cerrajería Rivera no tiene anuncios**: es un local en Hatillo (Plaza América, 4.7★/19 reseñas, abierto hasta 6 p. m.) que sale gratis en el **mapa** por cercanía y reseñas. En Maps: Cerrajería 24 Siete 5.0★/**8** reseñas; Rapi2 4.1★/18; Blindajes del Norte 4.7★/44; Artavia 4.7★/39; hay anuncios "Patrocinado" en Maps de otros cerrajeros. Ideas: pedir reseñas a cada cliente (subir de 8), revisar si el Perfil de Negocio se puede vincular a Ads como recurso de ubicación (los negocios de zona de servicio sin dirección visible pueden no ser aptos), revisar posición con "Vista previa y diagnóstico de anuncios" (no buscando en Google), y mantener saldo/pago automático.
 
 Siguiente después de esta revisión: **Paso 7 — verificación final** y resumen. Cualquier aumento de gasto necesita aprobación explícita del dueño.
 
@@ -1495,7 +1497,7 @@ Siguiente después de esta revisión: **Paso 7 — verificación final** y resum
 
 | Campaña | ID | Presupuesto | Tope CPC | Destino |
 |---|---|---|---|---|
-| Cerrajería24siete | 20443264759 | $50/día (desde 2026-11-28; antes $40) | $2.50 (desde 2026-11-28, con "Porcentaje de impresiones objetivo") | secciones del sitio |
+| Cerrajería24siete ("Cerrajería 24 Siete") | 20443264759 | $50/día (desde 2026-11-28; antes $40) | $2.50, Maximizar clics (desde 2026-11-29; el 28 nov se probó "Porcentaje de impresiones objetivo") | secciones del sitio + páginas dedicadas |
 | Portones Eléctricos | 20500083017 | $25/día (desde 2026-11-22) | $1.50 (desde 2026-11-22) | `/#portones` |
 
 - Ubicación (desde 2026-11-23, a pedido del dueño: "enfoque en la GAM, no Grecia/Sarchí"): **solo GAM**, igual en ambas campañas, opción **Presencia**. 50 ubicaciones: Google no tiene "cantón" para todo CR, así que se usaron ciudades/cantones/distritos de Google + 5 radios de 3 km para tapar huecos (Escazú, Santa Ana, Hatillo, Aserrí, Tres Ríos). San José (25 ubicaciones: San José, Escazú, Desamparados, Goicoechea/Guadalupe/Purral, Santa Ana/Pozos/Piedades, Alajuelita, Coronado, Tibás, Moravia, Montes de Oca, Curridabat, Uruca, Mata Redonda, Ciudad Colón, Salitrillos, San Miguel y San Rafael Arriba de Desamparados + radios) **+35 %** (se puso +30 % y el dueño pidió subirlo a +35 % el mismo día); Heredia (9 cantones) y Alajuela (cantón central + distritos Carrizal, Guácima, Río Segundo, Turrúcares, San Antonio, Tambor, La Garita) **sin ajuste**; Cartago (Cartago, Paraíso, El Tejar, San Diego/Concepción/San Juan de La Unión, San Rafael de Oreamuno + radio Tres Ríos) **−20 %** ("incluir sin prioridad"). El resto del país (Grecia, Sarchí, San Ramón, San Carlos, Pérez Zeledón, Puntarenas, Guanacaste, Limón…) **ya no se segmenta**: se atiende con cita previa por sitio/Perfil de Negocio. Antes (hasta 2026-11-22): país + 7 provincias con SJ/Heredia +35 %, Alajuela +27 %, resto −90 %; Alajuela +27 % provincial era lo que traía clics de Grecia/San Ramón/Sarchí.
